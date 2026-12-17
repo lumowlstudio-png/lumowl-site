@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUMOWL Studio | Websites, Apps & 3D Digital Magic</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root { --bg: #070C1D; --card: rgba(18, 29, 61, 0.78); --gold: #D4AF37; --gold-b: #F3D06B; --text: #F8F6F0; --muted: #A9B4D0; --border: rgba(212, 175, 55, 0.28); }
+    * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+    body { background: radial-gradient(circle at 15% 15%, #16244D 0%, var(--bg) 55%); color: var(--text); font-family: 'Plus Jakarta Sans', sans-serif; line-height: 1.6; overflow-x: hidden; }
+    header { position: sticky; top: 0; z-index: 100; backdrop-filter: blur(14px); background: rgba(7, 12, 29, 0.88); border-bottom: 1px solid var(--border); padding: 15px 6%; display: flex; justify-content: space-between; align-items: center; }
+    .brand { display: flex; align-items: center; gap: 12px; font-family: 'Cinzel', serif; font-size: 1.35rem; font-weight: 800; letter-spacing: 2px; color: var(--gold-b); text-decoration: none; }
+    .brand img { width: 42px; height: 42px; border-radius: 50%; border: 1.5px solid var(--gold); object-fit: cover; }
+    nav { display: flex; gap: 24px; align-items: center; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 0.92rem; font-weight: 500; transition: 0.25s; }
+    nav a:hover { color: var(--gold-b); }
+    .btn-gold { background: linear-gradient(135deg, var(--gold-b), var(--gold)); color: #070C1D !important; padding: 11px 22px; border-radius: 10px; font-weight: 700 !important; text-decoration: none; border: none; cursor: pointer; box-shadow: 0 8px 25px rgba(212, 175, 55, 0.28); transition: 0.25s; display: inline-block; }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(212, 175, 55, 0.45); }
+    .btn-outline { border: 1px solid var(--gold); color: var(--gold-b); padding: 11px 22px; border-radius: 10px; font-weight: 600; text-decoration: none; transition: 0.25s; display: inline-block; }
+    .btn-outline:hover { background: rgba(212, 175, 55, 0.12); }
+    .hero { padding: 80px 6% 65px; max-width: 1260px; margin: 0 auto; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 45px; align-items: center; }
+    .badge { display: inline-block; padding: 6px 14px; border-radius: 99px; border: 1px solid var(--border); background: rgba(212, 175, 55, 0.1); color: var(--gold-b); font-size: 0.8rem; font-weight: 600; letter-spacing: 1px; margin-bottom: 16px; text-transform: uppercase; }
+    h1 { font-family: 'Cinzel', serif; font-size: clamp(2.1rem, 3.8vw, 3.2rem); line-height: 1.15; margin-bottom: 18px; background: linear-gradient(180deg, #FFFFFF 20%, var(--gold-b) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { color: var(--muted); font-size: 1.05rem; margin-bottom: 28px; max-width: 560px; }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .hero-3d-wrap { perspective: 1000px; display: flex; justify-content: center; }
+    .hero-3d-card { width: 100%; max-width: 380px; background: linear-gradient(145deg, rgba(22, 36, 77, 0.94), rgba(7, 12, 29, 0.98)); border: 1.5px solid var(--gold); border-radius: 24px; padding: 30px 22px; text-align: center; box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), 0 0 40px rgba(212, 175, 55, 0.18); transform-style: preserve-3d; transition: transform 0.15s ease-out; }
+    .hero-3d-card img { width: 175px; height: 175px; border-radius: 50%; border: 2px solid var(--gold-b); box-shadow: 0 12px 30px rgba(212, 175, 55, 0.3); margin-bottom: 16px; object-fit: cover; }
+    .hero-3d-card h3 { font-family: 'Cinzel', serif; color: var(--gold-b); letter-spacing: 2px; font-size: 1.25rem; margin-bottom: 6px; }
+    .pill-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
+    .pill { font-size: 0.75rem; padding: 5px 10px; border-radius: 8px; background: rgba(212, 175, 55, 0.12); border: 1px solid var(--border); color: var(--text); }
+    section { padding: 70px 6%; max-width: 1260px; margin: 0 auto; }
+    .sec-head { text-align: center; margin-bottom: 45px; }
+    .sec-head h2 { font-family: 'Cinzel', serif; font-size: 2rem; color: var(--gold-b); margin-bottom: 8px; }
+    .sec-head p { color: var(--muted); max-width: 600px; margin: 0 auto; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+    .tilt-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 26px; backdrop-filter: blur(12px); transition: transform 0.2s ease, border-color 0.3s; }
+    .tilt-card:hover { border-color: var(--gold-b); }
+    .tilt-card h3 { font-size: 1.18rem; margin-bottom: 10px; color: #fff; }
+    .tilt-card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 12px; }
+    .tilt-card ul { list-style: none; font-size: 0.88rem; }
+    .tilt-card ul li::before { content: "✦ "; color: var(--gold-b); }
+    .tilt-card ul li { margin-bottom: 6px; }
+    .store-banner { background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(11, 19, 43, 0.95)); border: 1.5px solid var(--gold); border-radius: 24px; padding: 38px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 28px; align-items: center; }
+    .store-banner h3 { font-family: 'Cinzel', serif; font-size: 1.7rem; color: var(--gold-b); margin-bottom: 10px; }
+    .price { font-family: 'Cinzel', serif; font-size: 1.9rem; color: var(--gold-b); margin: 10px 0; }
+    .contact-box { max-width: 650px; margin: 0 auto; background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 34px; }
+    input, select, textarea { width: 100%; padding: 12px 14px; margin: 6px 0 16px; border-radius: 10px; border: 1px solid var(--border); background: rgba(7, 12, 29, 0.9); color: var(--text); font-family: inherit; }
+    footer { border-top: 1px solid var(--border); padding: 36px 6%; text-align: center; color: var(--muted); font-size: 0.88rem; }
+    .socials { display: flex; justify-content: center; gap: 18px; margin-bottom: 14px; flex-wrap: wrap; }
+    .socials a { color: var(--gold-b); text-decoration: none; font-weight: 600; }
+    @media (max-width: 900px) { .hero, .store-banner { grid-template-columns: 1fr; text-align: center; } .hero-actions { justify-content: center; } nav a:not(.btn-gold) { display: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="#" class="brand"><img src="logo.png" alt="LUMOWL" onerror="this.style.display='none'"><span>LUMOWL</span></a>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#cards">Cards & Printables</a>
+      <a href="#packages">Packages</a>
+      <a href="#contact" class="btn-gold">Start a Project</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <span class="badge">Websites • 3D Visuals • Digital Store</span>
+      <h1>We Build High-Impact Websites & 3D Digital Brands.</h1>
+      <p>From sleek custom websites, 3D logos, and brand identities to our global greeting card studio and automated social media ecosystems.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-gold">Book Free Consultation</a>
+        <a href="#cards" class="btn-outline">Shop Cards & Printables ✨</a>
+      </div>
+    </div>
+    <div class="hero-3d-wrap">
+      <div class="hero-3d-card" id="heroCard">
+        <img src="logo.png" alt="LUMOWL Studio">
+        <h3>LUMOWL STUDIO</h3>
+        <p style="font-size:0.9rem;color:#A9B4D0;">Where Technology Meets Creative Magic</p>
+        <div class="pill-row">
+          <span class="pill">Modern Websites</span>
+          <span class="pill">3D Logos & Art</span>
+          <span class="pill">Magic Moments Cards</span>
+          <span class="pill">Sleepy Wise Owl</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="sec-head">
+      <h2>Complete Digital Ecosystem</h2>
+      <p>Focused, high-value creative and technical solutions built to grow brands and captivate audiences.</p>
+    </div>
+    <div class="grid">
+      <div class="tilt-card">
+        <h3>💻 Websites & Landing Pages</h3>
+        <p>Fast, luxury, mobile-first websites designed to turn visitors into paying clients.</p>
+        <ul><li>Modern Dark/Gold Aesthetics</li><li>SEO-Ready & Lightning Fast</li><li>Free Cloud Hosting Setup</li></ul>
+      </div>
+      <div class="tilt-card">
+        <h3>🧊 3D Logos & Brand Identity</h3>
+        <p>Eye-catching 3D mascots, luxury logos, banners, and cohesive visual brand kits.</p>
+        <ul><li>3D Characters & Stylized Art</li><li>Custom Logos & Watermarks</li><li>High-Converting Mockups</li></ul>
+      </div>
+      <div class="tilt-card">
+        <h3>⚡ Cloud & Social Automation</h3>
+        <p>Smart content workflows connecting Cloud storage with Instagram, TikTok, and YouTube.</p>
+        <ul><li>Business Profile Setup</li><li>Automated Post Scheduling</li><li>Contentful CMS Integration</li></ul>
+      </div>
+      <div class="tilt-card">
+        <h3>🦉 Digital Products & Media</h3>
+        <p>Home of <strong>Magic Moments Cards</strong> and our 3D animated channel <strong>Sleepy Wise Owl</strong>.</p>
+        <ul><li>Greeting Cards & Bundles</li><li>3D Animated Stories & Shorts</li><li>Multi-Platform Content</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="cards">
+    <div class="store-banner">
+      <div>
+        <span class="badge">Official Brand Store • Zazzle</span>
+        <h3>Magic Moments Cards by LUMOWL</h3>
+        <p style="margin-bottom:20px;">Explore our curated collection of festive holiday bundles, Santa letters, milestone anniversary keepsakes, and instant digital printables ready to print at home or ship worldwide.</p>
+        <a href="https://zazzle.com" target="_blank" class="btn-gold">Visit Magic Moments Store ➔</a>
+      </div>
+      <div style="background:rgba(7,12,29,0.85);border:1px solid rgba(212,175,55,0.3);border-radius:16px;padding:24px;text-align:center;">
+        <div style="font-size:2.4rem;margin-bottom:8px;">🎄 ✨ 💌</div>
+        <strong style="color:#F3D06B;">Instant Downloads & Prints</strong>
+        <p style="font-size:0.85rem;color:#A9B4D0;margin-top:6px;">Holiday Bundles • Anniversaries • Invitations</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="packages">
+    <div class="sec-head">
+      <h2>Client Packages</h2>
+      <p>Transparent, accessible pricing with rapid delivery and zero bloat.</p>
+    </div>
+    <div class="grid">
+      <div class="tilt-card">
+        <h3>Starter Website</h3>
+        <div class="price">$159</div>
+        <p>Ideal for local businesses, clinics, and personal brands needing a sleek online presence.</p>
+        <ul><li>Custom 1–5 Page Modern Site</li><li>Mobile Responsive & Fast</li><li>Contact Form & Social Links</li><li>3–5 Days Delivery</li></ul>
+      </div>
+      <div class="tilt-card" style="border:2px solid #F3D06B;">
+        <span class="badge" style="margin-bottom:8px;">Most Popular</span>
+        <h3>3D Brand + Web Pro</h3>
+        <div class="price">$319</div>
+        <p>Complete visual makeover: custom 3D logo, banners, interactive website, and social launch.</p>
+        <ul><li>Interactive 3D-Styled Site</li><li>Custom 3D Logo & Brand Kit</li><li>Business IG & TikTok Setup</li><li>5–7 Days Delivery</li></ul>
+      </div>
+      <div class="tilt-card">
+        <h3>CMS & Automation Suite</h3>
+        <div class="price">$599</div>
+        <p>Editable website powered by Contentful CMS plus automated Cloud-to-Social publishing.</p>
+        <ul><li>Editable Contentful CMS Site</li><li>Cloud-to-Social Automation</li><li>Full SEO & Analytics Setup</li><li>Priority Support</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="sec-head">
+      <h2>Let's Build Together</h2>
+      <p>Send a message for custom websites, 3D logos, social setups, or personalized card commissions.</p>
+    </div>
+    <div class="contact-box">
+      <form action="mailto:lumowlstudio@gmail.com" method="post" enctype="text/plain">
+        <label>Your Name / Brand</label>
+        <input type="text" name="name" placeholder="e.g. Mark / Apex Dental" required />
+        <label>Email Address</label>
+        <input type="email" name="email" placeholder="you@example.com" required />
+        <label>What do you need?</label>
+        <select name="service">
+          <option>Starter Website ($159)</option>
+          <option>3D Brand + Web Pro ($319)</option>
+          <option>CMS & Automation Suite ($599)</option>
+          <option>Custom Greeting Card / Bundle</option>
+        </select>
+        <label>Project Details</label>
+        <textarea name="message" rows="4" placeholder="Tell me briefly about your goals..." required></textarea>
+        <button type="submit" class="btn-gold" style="width:100%;">Send Inquiry ✦</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="socials">
+      <a href="https://zazzle.com" target="_blank">Zazzle Store</a>
+      <a href="https://pinterest.com" target="_blank">Pinterest</a>
+      <a href="https://youtube.com" target="_blank">YouTube (Sleepy Wise Owl)</a>
+      <a href="https://instagram.com" target="_blank">Instagram</a>
+      <a href="https://tiktok.com" target="_blank">TikTok</a>
+    </div>
+    <p>© 2026 LUMOWL Studio. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const c = document.getElementById('heroCard');
+    if (c) {
+      c.addEventListener('mousemove', e => {
+        const r = c.getBoundingClientRect();
+        c.style.transform = `rotateY(${((e.clientX - r.left)/r.width - 0.5)*18}deg) rotateX(${-((e.clientY - r.top)/r.height - 0.5)*18}deg)`;
+      });
+      c.addEventListener('mouseleave', () => c.style.transform = 'rotateY(0) rotateX(0)');
+    }
+    document.querySelectorAll('.tilt-card').forEach(el => {
+      el.addEventListener('mousemove', e => {
+        const r = el.getBoundingClientRect();
+        el.style.transform = `perspective(900px) rotateY(${((e.clientX - r.left)/r.width - 0.5)*10}deg) rotateX(${-((e.clientY - r.top)/r.height - 0.5)*10}deg) translateY(-4px)`;
+      });
+      el.addEventListener('mouseleave', () => el.style.transform = 'none');
+    });
+  </script>
+</body>
+</html>
