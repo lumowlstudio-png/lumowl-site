@@ -1,15 +1,18 @@
-🦉 LUMOWL Studio
+# 🦉 LUMOWL Studio
 
-Websites • 3D Brand Identity • Cloud Automation • Digital Media
-Welcome to the official repository for LUMOWL Studio — a creative technology and digital media studio combining modern web engineering, 3D visual design, and automated multi-platform publishing ecosystems.
+**We make businesses impossible to overlook.**  
+Websites • 3D Brand Identity • Digital Ecosystems
 
-✨ Our Ecosystem
+---
 
-• LUMOWL Web & 3D Studio: High-converting custom websites, landing pages, 3D logos, and brand kits.
-• Magic Moments Cards: Bespoke greeting cards, milestone anniversary keepsakes, and instant digital printables.
-• Sleepy Wise Owl: Cozy 3D animated storytelling and evergreen content across YouTube, TikTok, and Instagram Reels.
+### ✨ Our 4 Core Pillars
+* **Web Design & Sites:** High-converting business websites (`LUMOWL START €349` • `LUMOWL PRO €749` • `LUMOWL SIGNATURE €1,290+`) + `LUMOWL CARE (€49–149/mo)`.
+* **3D Design & Visual Studio:** 3D Logos (`€149–249`), Product Renders (`€99–199`), 3D Animations (`€250–500+`), and Brand Visual Packs (`€299–499`).
+* **Sleepy Wise Owl:** 3D animated storytelling and evergreen content across YouTube, TikTok, and Instagram Reels.
+* **Magic Moments Cards:** Official Zazzle storefront for bespoke greeting cards, milestone keepsakes, and instant digital printables.
 
-📬 Contact & Collaborations
+---
 
-• Email: lumowlstudio@gmail.com
-• Services: Custom Websites ($159+), 3D Brand + Web Pro ($319+), CMS & Automation Suite ($599+)
+### 📬 Contact & Live Site
+* **Live Website:** https://vercel.app
+* **Email:** `lumowlstudio@gmail.com`
