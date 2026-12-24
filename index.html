@@ -1,434 +1,387 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LUMOWL Studio | Web Architecture, 3D Branding &amp; Conversion Systems</title>
-  <link id="gfonts" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #050914;
-      --surface: rgba(13, 21, 42, 0.78);
-      --gold: #D4AF37;
-      --gold-b: #F5D576;
-      --text: #F8FAFC;
-      --muted: #94A3B8;
-      --border: rgba(255, 255, 255, 0.08);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
-    body { background: var(--bg); color: var(--text); font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.65; overflow-x: hidden; }
-    header { position: sticky; top: 0; z-index: 100; backdrop-filter: blur(18px); background: rgba(5, 9, 20, 0.9); border-bottom: 1px solid var(--border); padding: 15px 6%; display: flex; justify-content: space-between; align-items: center; }
-    .brand { display: flex; align-items: center; gap: 12px; font-family: 'Cinzel', Georgia, serif; font-size: 1.32rem; font-weight: 800; letter-spacing: 2px; color: var(--gold-b); text-decoration: none; }
-    .brand img { width: 40px; height: 40px; border-radius: 10px; border: 1px solid rgba(212, 175, 55, 0.45); object-fit: cover; }
-    nav { display: flex; gap: 26px; align-items: center; }
-    nav a { color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 600; transition: 0.25s; }
-    nav a:hover { color: #fff; }
-    .btn-gold { background: linear-gradient(135deg, var(--gold-b), var(--gold)); color: #050914 !important; padding: 12px 24px; border-radius: 10px; font-weight: 700 !important; font-size: 0.92rem; text-decoration: none; border: none; cursor: pointer; box-shadow: 0 10px 28px rgba(212, 175, 55, 0.25); transition: 0.25s; display: inline-block; text-align: center; }
-    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(212, 175, 55, 0.42); }
-    .btn-outline { border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.03); color: #fff; padding: 12px 24px; border-radius: 10px; font-weight: 600; font-size: 0.92rem; text-decoration: none; transition: 0.25s; display: inline-block; text-align: center; cursor: pointer; }
-    .btn-outline:hover { border-color: var(--gold-b); color: var(--gold-b); background: rgba(212, 175, 55, 0.06); }
-    .hero-wrap { background: radial-gradient(circle at 18% 28%, rgba(56, 189, 248, 0.12) 0%, transparent 48%), radial-gradient(circle at 75% 20%, rgba(29, 53, 115, 0.38) 0%, transparent 55%); border-bottom: 1px solid var(--border); }
-    .hero { padding: 100px 6% 80px; max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 55px; align-items: center; }
-    .badge { display: inline-block; padding: 6px 14px; border-radius: 99px; border: 1px solid rgba(212, 175, 55, 0.35); background: rgba(212, 175, 55, 0.08); color: var(--gold-b); font-size: 0.74rem; font-weight: 700; letter-spacing: 1.4px; margin-bottom: 20px; text-transform: uppercase; }
-    h1 { font-family: 'Cinzel', Georgia, serif; font-size: clamp(2.25rem, 4.1vw, 3.45rem); font-weight: 800; line-height: 1.14; margin-bottom: 20px; background: linear-gradient(180deg, #FFFFFF 30%, var(--gold-b) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .hero p { color: var(--muted); font-size: 1.08rem; margin-bottom: 30px; max-width: 560px; }
-    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 34px; }
-    .trust-bar { display: flex; flex-wrap: wrap; gap: 18px; padding-top: 22px; border-top: 1px solid var(--border); font-size: 0.84rem; color: #CBD5E1; font-weight: 600; }
-    .trust-bar span b { color: var(--gold-b); margin-right: 4px; }
-    .hero-3d-wrap { perspective: 1100px; display: flex; justify-content: center; }
-    .hero-showcase { width: 100%; max-width: 440px; border-radius: 24px; overflow: hidden; border: 1px solid rgba(212, 175, 55, 0.45); box-shadow: 0 30px 75px rgba(0, 0, 0, 0.75); background: #0B132B; transform-style: preserve-3d; transition: transform 0.15s ease-out; }
-    .hero-showcase img { width: 100%; display: block; object-fit: cover; }
-    section { padding: 85px 6%; max-width: 1280px; margin: 0 auto; }
-    .sec-head { text-align: center; margin-bottom: 50px; }
-    .sec-head h2 { font-family: 'Cinzel', Georgia, serif; font-size: clamp(1.85rem, 3vw, 2.35rem); color: #fff; margin-bottom: 10px; }
-    .sec-head p { color: var(--muted); max-width: 620px; margin: 0 auto; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 26px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; max-width: 920px; margin: 0 auto; }
-    .tilt-card { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; overflow: hidden; backdrop-filter: blur(12px); transition: transform 0.2s ease, border-color 0.3s, box-shadow 0.3s; display: flex; flex-direction: column; justify-content: space-between; }
-    .tilt-card:hover { border-color: rgba(212, 175, 55, 0.55); }
-    .pro-card { border: 1.5px solid var(--gold); box-shadow: 0 20px 60px rgba(212, 175, 55, 0.15); background: linear-gradient(180deg, rgba(21, 33, 66, 0.92), rgba(11, 18, 37, 0.96)); }
-    .card-img { width: 100%; height: 210px; object-fit: cover; border-bottom: 1px solid var(--border); }
-    .card-body { padding: 28px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
-    .tilt-card h3 { font-size: 1.24rem; margin-bottom: 8px; color: #fff; }
-    .tilt-card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 16px; }
-    .tilt-card ul { list-style: none; font-size: 0.88rem; margin-bottom: 18px; }
-    .tilt-card ul li::before { content: "✦ "; color: var(--gold-b); }
-    .tilt-card ul li { margin-bottom: 7px; color: #E2E8F0; }
-    .price { font-family: 'Cinzel', Georgia, serif; font-size: 2.15rem; color: var(--gold-b); margin: 8px 0; font-weight: 800; }
-    .price span { font-size: 0.85rem; color: var(--muted); font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 400; }
-    .terms-box { background: rgba(5, 9, 20, 0.72); border: 1px solid var(--border); padding: 13px 15px; font-size: 0.78rem; color: var(--muted); border-radius: 12px; margin-bottom: 18px; }
-    .terms-box strong { color: #E2E8F0; }
-    .care-banner { margin-top: 32px; background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(13, 21, 42, 0.95)); border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 22px; padding: 30px 34px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
-    .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 10px; }
-    table { width: 100%; border-collapse: collapse; text-align: left; }
-    th, td { padding: 17px 22px; border-bottom: 1px solid var(--border); font-size: 0.94rem; }
-    th { color: var(--gold-b); font-family: 'Cinzel', Georgia, serif; letter-spacing: 1px; }
-    tr:last-child td { border-bottom: none; }
-    .table-note { font-size: 0.84rem; color: var(--muted); margin-top: 14px; text-align: center; }
-    .venture-card { background: rgba(13, 21, 42, 0.55); border: 1px solid var(--border); border-radius: 18px; padding: 20px; display: flex; gap: 18px; align-items: center; }
-    .venture-card img { width: 88px; height: 88px; border-radius: 14px; object-fit: cover; flex-shrink: 0; border: 1px solid var(--border); }
-    .venture-card h4 { font-size: 1.05rem; color: #fff; margin-bottom: 4px; }
-    .venture-card p { font-size: 0.85rem; color: var(--muted); margin-bottom: 8px; }
-    .venture-link { font-size: 0.84rem; color: var(--gold-b); font-weight: 700; text-decoration: none; }
-    .contact-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: start; }
-    .contact-box, .call-box { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 34px; }
-    .call-box { border-color: rgba(212, 175, 55, 0.35); background: linear-gradient(160deg, rgba(20, 32, 64, 0.9), rgba(8, 13, 28, 0.96)); }
-    label { font-size: 0.85rem; font-weight: 600; color: #CBD5E1; }
-    input, select, textarea { width: 100%; padding: 13px 15px; margin: 6px 0 16px; border-radius: 10px; border: 1px solid var(--border); background: rgba(5, 9, 20, 0.92); color: var(--text); font-family: inherit; font-size: 0.94rem; }
-    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--gold); }
-    .form-status { display: none; margin-top: 14px; padding: 12px 14px; border-radius: 10px; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.4); color: #6EE7B7; font-size: 0.88rem; }
-    footer { border-top: 1px solid var(--border); padding: 38px 6%; text-align: center; color: var(--muted); font-size: 0.88rem; }
-    .socials { display: flex; justify-content: center; gap: 22px; margin-bottom: 14px; flex-wrap: wrap; }
-    .socials a { color: var(--gold-b); text-decoration: none; font-weight: 600; }
-    @media (max-width: 900px) { .hero, .contact-grid { grid-template-columns: 1fr; } .hero { padding: 65px 6% 55px; text-align: center; } .hero-actions, .trust-bar { justify-content: center; } nav a:not(.btn-gold) { display: none; } }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="LUMOWL Studio creates distinctive websites, 3D brand visuals and online shops for ambitious businesses.">
+<meta name="theme-color" content="#07090E">
+<title>LUMOWL Studio — Digital experiences</title>
+<link rel="canonical" href="https://lumowlstudio.com" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  html { scroll-behavior: smooth; }
+  body { background: #07090E; color: #F8FAFC; line-height: 1.6; background-image: linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px); background-size: 48px 48px; }
+  a { text-decoration: none; color: inherit; }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline:2px solid #FBBF24; outline-offset:3px; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  header { background: rgba(7,9,14,0.96); border-bottom: 1px solid rgba(255,255,255,0.08); padding: 20px 0; }
+  .nav-inner { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+  .logo-area { display: flex; align-items: center; gap: 26px; font-weight: 900; font-size: 34px; }
+  .logo-area img { width: 112px; height: 112px; border-radius: 26px; object-fit: cover; border: 2px solid #F59E0B; box-shadow: 0 0 40px rgba(245,158,11,0.45); }
+  .logo-area span { color: #F59E0B; }
+  .nav-links { display: flex; align-items: center; gap: 26px; font-size: 15px; color: #CBD5E1; font-weight: 600; }
+  .nav-links a:hover { color: #F59E0B; }
+  .price-pair { display:flex; align-items:baseline; flex-wrap:wrap; gap:12px; margin:12px 0 20px; }
+  .price-pair .price { margin:0; }
+  .standard-label { color:#94A3B8; font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.6px; }
+  .promo-price { color:#FBBF24; font-size:15px; font-weight:900; letter-spacing:.3px; }
+  .promo-panel { position:relative; overflow:hidden; background:radial-gradient(circle at 90% 10%,rgba(245,158,11,.2),transparent 35%),linear-gradient(135deg,#111827,#090C14 65%); border:1px solid rgba(245,158,11,.55); border-radius:24px; padding:38px; margin-bottom:32px; box-shadow:0 24px 60px rgba(0,0,0,.35); }
+  .promo-panel:after { content:""; position:absolute; width:220px;height:220px;right:-70px;bottom:-110px;border:1px solid rgba(245,158,11,.2);border-radius:50%;box-shadow:0 0 0 24px rgba(245,158,11,.035),0 0 0 48px rgba(245,158,11,.025); pointer-events:none; }
+  .promo-panel h3 { font-size:30px; line-height:1.15; margin:8px 0 12px; font-weight:900; }
+  .promo-panel p { color:#CBD5E1; max-width:760px; font-size:15px; }
+  .promo-meta { display:flex; flex-wrap:wrap; gap:10px; margin-top:22px; }
+  .promo-meta span { border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04); border-radius:99px; padding:7px 12px; color:#E2E8F0; font-size:12px; font-weight:700; }
+  .shop-panel { display:grid; grid-template-columns:1.1fr .9fr; gap:28px; align-items:center; background:linear-gradient(140deg,rgba(245,158,11,.12),rgba(13,17,26,.98) 55%); border:1px solid rgba(245,158,11,.35); border-radius:22px; padding:32px; }
+  .shop-panel img { width:100%; max-height:270px; object-fit:contain; border-radius:14px; }
+  .shop-points { display:grid; grid-template-columns:1fr 1fr; gap:10px 18px; margin:20px 0; }
+  .shop-points span { color:#CBD5E1; font-size:13px; }
+  .shop-points span:before { content:"✦ "; color:#F59E0B; }
+  @media (max-width: 900px) { .hero, .grid3, .rates-grid, .ventures-grid, .contact-grid, .shop-panel { grid-template-columns: 1fr; } .hero h1 { font-size: 36px; } .nav-links { display: none; } .logo-area img { width: 76px; height: 76px; } .logo-area { gap:14px; font-size:24px; } .sec { padding:56px 0; } .promo-panel { padding:26px; } .promo-panel h3 {font-size:25px;} .shop-panel {padding:22px;} .shop-points {grid-template-columns:1fr;} }
+  @media (max-width: 520px) { .wrap {padding:0 17px;} .hero {padding:42px 0;} .hero h1 {font-size:32px;} .sec-title {font-size:29px;} .pkg {padding:24px;} .rate-item {align-items:flex-start; flex-direction:column;} .form-card,.direct-card {padding:24px;} }
+  .btn-nav { background: #F59E0B; color: #07090E !important; font-weight: 800; padding: 13px 24px; border-radius: 12px; }
+  .hero { padding: 55px 0; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 48px; align-items: center; }
+  .eyebrow { color: #F59E0B; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 16px; }
+  .hero h1 { font-size: 48px; line-height: 1.1; font-weight: 900; letter-spacing: -1px; margin-bottom: 20px; }
+  .hero p { color: #94A3B8; font-size: 17px; margin-bottom: 30px; max-width: 540px; }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 28px; }
+  .btn-gold { background: #F59E0B; color: #07090E; font-weight: 800; padding: 14px 26px; border-radius: 12px; font-size: 15px; box-shadow: 0 0 30px rgba(245,158,11,0.3); }
+  .btn-ghost { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.15); color: #FFF; font-weight: 700; padding: 14px 26px; border-radius: 12px; font-size: 15px; }
+  .owl-tag { font-size: 14px; color: #CBD5E1; font-weight: 700; margin-bottom: 14px; }
+  .owl-tag span { color: #F59E0B; }
+  .trust-strip { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: #94A3B8; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.08); }
+  .hero-media { border-radius: 24px; overflow: hidden; border: 1px solid rgba(245,158,11,0.45); box-shadow: 0 25px 60px rgba(0,0,0,0.85); background: #0D111A; }
+  .hero-media img { width: 100%; height: auto; display: block; }
+  .hero-caption { background: #090C14; border-top: 1px solid rgba(245,158,11,0.25); padding: 22px 24px; text-align: center; }
+  .hero-caption strong { display: block; font-size: 20px; font-weight: 900; color: #FFF; }
+  .hero-caption span { display: block; font-size: 13px; color: #F59E0B; font-weight: 700; margin-top: 4px; }
+  .sec { padding: 75px 0; border-top: 1px solid rgba(255,255,255,0.06); }
+  .sec-num { color: #F59E0B; font-size: 12px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 8px; }
+  .sec-title { font-size: 36px; font-weight: 900; margin-bottom: 10px; }
+  .sec-sub { color: #94A3B8; font-size: 16px; max-width: 640px; margin-bottom: 42px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
+  .card { background: #0D111A; border: 1px solid rgba(255,255,255,0.09); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; }
+  .card-img-box { width: 100%; height: 280px; background: #090C14; border-bottom: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; padding: 12px; }
+  .card-img-box img { width: 100%; height: 100%; object-fit: contain; border-radius: 10px; }
+  .img-center { width: 100%; height: 100%; border-radius: 10px; background-image: url("brand.png"); background-position: center; background-repeat: no-repeat; background-size: contain; }
+  .card-body { padding: 26px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+  .card-kicker { color: #F59E0B; font-size: 12px; font-weight: 800; margin-bottom: 8px; }
+  .card h3 { font-size: 21px; font-weight: 800; margin-bottom: 10px; }
+  .card p { color: #94A3B8; font-size: 14px; margin-bottom: 20px; }
+  .card-link { color: #F59E0B; font-size: 14px; font-weight: 700; }
+  .pkg { background: #0D111A; border: 1px solid rgba(255,255,255,0.09); border-radius: 22px; padding: 32px; display: flex; flex-direction: column; justify-content: space-between; }
+  .pkg.pop { background: linear-gradient(160deg, rgba(245,158,11,0.14), rgba(13,17,26,0.95)); border-color: rgba(245,158,11,0.5); }
+  .pkg-badge { display: inline-block; background: #F59E0B; color: #07090E; font-size: 11px; font-weight: 900; padding: 4px 10px; border-radius: 99px; margin-bottom: 12px; text-transform: uppercase; }
+  .price { font-size: 40px; font-weight: 900; margin: 10px 0 20px; color: #FFF; }
+  .pkg ul { list-style: none; margin-bottom: 22px; }
+  .pkg li { font-size: 14px; color: #CBD5E1; padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .pkg li::before { content: "✦ "; color: #F59E0B; }
+  .pkg-note { font-size: 12px; color: #64748B; margin-bottom: 20px; }
+  .btn-pkg { display: block; text-align: center; padding: 14px; border-radius: 12px; background: rgba(255,255,255,0.07); font-weight: 800; font-size: 14px; }
+  .pkg.pop .btn-pkg, .btn-pkg:hover { background: #F59E0B; color: #07090E; }
+  .rates-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .rate-item { background: #0D111A; border: 1px solid rgba(255,255,255,0.09); border-radius: 18px; padding: 26px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .rate-item h4 { font-size: 19px; font-weight: 800; margin-bottom: 6px; }
+  .rate-item p { color: #94A3B8; font-size: 13px; }
+  .rate-price { font-size: 22px; font-weight: 900; color: #F59E0B; white-space: nowrap; }
+  .care-banner { background: linear-gradient(135deg, rgba(245,158,11,0.12), rgba(13,17,26,0.95)); border: 1px solid rgba(245,158,11,0.4); border-radius: 22px; padding: 32px 36px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px; }
+  .pill-gold { display: inline-block; background: rgba(245,158,11,0.15); border: 1px solid rgba(245,158,11,0.4); color: #F59E0B; font-size: 11px; font-weight: 800; padding: 4px 12px; border-radius: 99px; letter-spacing: 1px; margin-bottom: 12px; }
+  .btn-outline { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.18); color: #FFF; font-weight: 800; font-size: 14px; padding: 14px 24px; border-radius: 12px; white-space: nowrap; cursor: pointer; }
+  .ventures-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .venture-card { background: #0D111A; border: 1px solid rgba(255,255,255,0.09); border-radius: 20px; padding: 28px; display: flex; align-items: center; gap: 22px; }
+  .venture-card img { width: 96px; height: 96px; border-radius: 16px; object-fit: cover; flex-shrink: 0; border: 1px solid rgba(245,158,11,0.35); }
+  .contact-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: start; }
+  .form-card { background: #0D111A; border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; padding: 34px; }
+  .direct-card { background: linear-gradient(160deg, rgba(245,158,11,0.12), rgba(13,17,26,0.95)); border: 1px solid rgba(245,158,11,0.4); border-radius: 24px; padding: 36px; }
+  .field-wrap { margin-bottom: 18px; }
+  .field-lbl { display: block; font-size: 12px; font-weight: 700; color: #CBD5E1; margin-bottom: 6px; text-transform: uppercase; }
+  .field-inp { width: 100%; padding: 14px; border-radius: 10px; background: #161C2A; border: 1px solid rgba(255,255,255,0.12); color: #FFF; font-size: 14px; outline: none; }
+  .btn-submit { width: 100%; background: #F59E0B; color: #07090E; border: none; padding: 16px; border-radius: 12px; font-weight: 900; font-size: 15px; cursor: pointer; }
+  .btn-block-gold { display: block; text-align: center; background: #F59E0B; color: #07090E; font-weight: 900; font-size: 15px; padding: 16px; border-radius: 12px; margin-bottom: 14px; }
+  .btn-block-dark { display: block; text-align: center; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.18); color: #FFF; font-weight: 700; font-size: 14px; padding: 15px; border-radius: 12px; margin-bottom: 26px; }
+  footer { border-top: 1px solid rgba(255,255,255,0.08); padding: 36px 0; color: #64748B; font-size: 13px; text-align: center; }
+</style>
 </head>
 <body>
-  <header>
-    <a href="#" class="brand"><img src="logo.png" alt="LUMOWL" onerror="this.style.display='none'"><span>LUMOWL</span></a>
-    <nav>
-      <a href="#capabilities">Capabilities</a>
-      <a href="#web-packages">Web Packages</a>
-      <a href="#pricing-3d">3D Studio</a>
-      <a href="#contact" class="btn-gold">Start a Project</a>
+<header>
+  <div class="wrap nav-inner">
+    <a href="#" class="logo-area"><img src="logo.png" alt="LUMOWL Studio"><div>LUMOWL <span>STUDIO</span></div></a>
+    <nav class="nav-links">
+      <a href="#services">Services</a><a href="#visuals">Visuals</a><a href="#packages">Packages</a><a href="#rates">3D rates</a><a href="#shop">Web shop</a>
+      <a href="#contact" class="btn-nav">Start a project ↗</a>
     </nav>
-  </header>
-
-  <div class="hero-wrap">
-    <div class="hero">
-      <div>
-        <span class="badge">WEB ARCHITECTURE &bull; 3D BRANDING &bull; CONVERSION SYSTEMS</span>
-        <h1>We Build Digital Brands That Command Higher Prices.</h1>
-        <p>Bespoke websites and 3D visual identities engineered to turn attention into high-ticket clients.</p>
-        <div class="hero-actions">
-          <a href="#web-packages" class="btn-gold">Explore Web Packages</a>
-          <a href="#pricing-3d" class="btn-outline">3D Design Rates</a>
-        </div>
-        <div class="trust-bar">
-          <span><b>&#10022;</b> 5&ndash;14 Day Delivery</span>
-          <span><b>&#10022;</b> Fixed Milestone Pricing</span>
-          <span><b>&#10022;</b> Built for Speed &amp; SEO</span>
-        </div>
-      </div>
-      <div class="hero-3d-wrap">
-        <div class="hero-showcase" id="heroCard">
-          <img src="logo.png" alt="LUMOWL Studio">
-        </div>
-      </div>
-    </div>
   </div>
+</header>
 
-  <section id="capabilities">
-    <div class="sec-head">
-      <h2>Selected Capabilities</h2>
-      <p>Focused digital engineering built to elevate your market positioning and convert qualified traffic.</p>
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Web architecture · 3D branding · Motion</div>
+      <h1>Your business deserves more than a template.</h1>
+      <p>We build distinctive websites and 3D visual identities that turn attention into qualified inquiries.</p>
+      <div class="hero-btns"><a href="#packages" class="btn-gold">Explore packages ↗</a><a href="#visuals" class="btn-ghost">Explore visuals</a></div>
+      <div class="owl-tag"><span>LUMOWL Studio</span> mechanical <span>OWL</span> brand artwork</div>
+      <div class="trust-strip"><span>✦ From 2 business days*</span><span>✦ Fixed milestones</span><span>✦ Mobile-first design</span><span>✦ SEO foundations</span></div>
     </div>
-    <div class="grid-3">
-      <div class="tilt-card">
-        <img src="web.png" alt="High-Converting Websites" class="card-img">
-        <div class="card-body">
-          <div>
-            <h3>High-Converting Websites</h3>
-            <p>Mobile-first web architecture engineered for instant load speed, clear positioning, and effortless client inquiries.</p>
-          </div>
-          <a href="#web-packages" class="btn-outline">View Web Packages</a>
-        </div>
-      </div>
-
-      <div class="tilt-card">
-        <img src="3d.png" alt="3D Brand Identity" class="card-img">
-
-        <div class="card-body">
-          <div>
-            <h3>3D Brand Identity</h3>
-            <p>Custom 3D emblems, photorealistic product renders, and signature brand assets that separate you from generic templates.</p>
-          </div>
-          <a href="#pricing-3d" class="btn-outline">View 3D Studio Rates</a>
-        </div>
-      </div>
-
-      <div class="tilt-card">
-        <img src="logo.png" alt="Motion & Launch Visuals" class="card-img">
-        <div class="card-body">
-          <div>
-            <h3>Motion &amp; Launch Visuals</h3>
-            <p>Interactive scroll motion, launch promo animations, and multi-channel visual kits designed to stop the scroll.</p>
-          </div>
-          <a href="#contact" class="btn-outline">Request Custom Scope</a>
-        </div>
-      </div>
+    <div class="hero-media">
+      <img src="sfera.png" alt="LUMOWL Studio 3D Sphere">
+      <div class="hero-caption"><strong>We turn first impressions into long-term partnerships.</strong><span>Websites · 3D Design · Digital Branding</span></div>
     </div>
   </section>
 
-  <section id="web-packages">
-    <div class="sec-head">
-      <h2>Website Packages</h2>
-      <p>Transparent deliverables, fixed timelines, and clear boundaries from day one.</p>
+  <section id="services" class="sec">
+    <div class="sec-num">01 / Capabilities</div><h2 class="sec-title">Digital presence, engineered.</h2><p class="sec-sub">From first impression to client inquiry.</p>
+    <div class="grid3">
+      <div class="card"><div class="card-img-box"><img src="web.png" alt="Websites"></div><div class="card-body"><div><div class="card-kicker">01 / WEB</div><h3>High-converting websites</h3><p>Custom websites, landing pages, mobile-first layouts, clear calls to action and inquiry flows.</p></div><a href="#packages" class="card-link">Explore packages →</a></div></div>
+      <div class="card"><div class="card-img-box"><div class="img-center"></div></div><div class="card-body"><div><div class="card-kicker">02 / 3D</div><h3>3D brand identity</h3><p>Signature emblems, product renders and visual assets for websites, campaigns and social media.</p></div><a href="#rates" class="card-link">View 3D rates →</a></div></div>
+      <div class="card"><div class="card-img-box"><video src="fire-burger.mp4" autoplay loop muted playsinline style="width:100%; height:100%; object-fit:cover; display:block;"></video>
+</div><div class="card-body"><div><div class="card-kicker">03 / MOTION</div><h3>Motion & launch visuals</h3><p>Scroll animation, product reveals and launch visuals. Explore billboard, unboxing, miniature-world and space-inspired concepts.</p></div><a href="#contact" class="card-link">Request a scope →</a></div></div>
     </div>
-    <div class="grid-3">
-      <div class="tilt-card">
-        <div class="card-body">
-          <div>
-            <span class="badge">For Small Businesses</span>
-            <h3>LUMOWL START</h3>
-            <div class="price">&euro;349 <span>/ one-time</span></div>
-            <p>High-impact presentation site for solo founders and local businesses.</p>
-            <ul>
-              <li>Up to 5 responsive pages</li>
-              <li>Mobile &amp; speed optimization</li>
-              <li>Working inquiry &amp; contact form</li>
-              <li>Basic on-page SEO setup</li>
-              <li>Google Analytics &amp; Search Console</li>
-              <li>Social media links integration</li>
-            </ul>
-          </div>
-          <div>
-            <div class="terms-box">
-              <strong>Revisions:</strong> 2 rounds included<br>
-              <strong>Timeline:</strong> 5&ndash;7 business days<br>
-              <strong>Payment:</strong> 50% deposit, 50% pre-launch<br>
-              <strong>Not included:</strong> Domain, paid hosting, copywriting
-            </div>
-            <button type="button" class="btn-outline" style="width:100%;" onclick="choosePlan('LUMOWL START (€349)')">Select Start</button>
-          </div>
-        </div>
-      </div>
+  </section>
 
-      <div class="tilt-card pro-card">
-        <div class="card-body">
-          <div>
-            <span class="badge">MOST POPULAR</span>
-            <h3>LUMOWL PRO</h3>
-            <div class="price">&euro;749 <span>/ one-time</span></div>
-            <p>For companies ready for a serious, high-converting digital presence.</p>
-            <ul>
-              <li>Custom design up to 8&ndash;10 pages</li>
-              <li>Interactive motion &amp; scroll animations</li>
-              <li>Technical SEO foundations</li>
-              <li>Inquiry or booking calendar integration</li>
-              <li>Conversion &amp; analytics tracking</li>
-              <li>Core visual identity kit (colors, fonts, logo polish)</li>
-            </ul>
-          </div>
-          <div>
-            <div class="terms-box">
-              <strong>Revisions:</strong> 3 rounds included<br>
-              <strong>Timeline:</strong> 10&ndash;14 business days<br>
-              <strong>Payment:</strong> 50% deposit, 50% pre-launch<br>
-              <strong>Not included:</strong> Domain, paid third-party subscriptions
-            </div>
-            <button type="button" class="btn-gold" style="width:100%;" onclick="choosePlan('LUMOWL PRO (€749)')">Start Pro Project</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="tilt-card">
-        <div class="card-body">
-          <div>
-            <span class="badge">Premium Package</span>
-            <h3>LUMOWL SIGNATURE</h3>
-            <div class="price">&euro;1,290+ <span>/ project</span></div>
-            <p>Bespoke brand showcase with 3D visuals and multi-language structure.</p>
-            <ul>
-              <li>Tailored digital experience &amp; UI/UX</li>
-              <li>Custom 3D visual elements &amp; motion</li>
-              <li>Advanced product/service showcase</li>
-              <li>Multi-language structure (EN / SR / DE)</li>
-              <li>Social &amp; lead workflow integrations</li>
-              <li>Full SEO &amp; analytics configuration</li>
-            </ul>
-          </div>
-          <div>
-            <div class="terms-box">
-              <strong>Revisions:</strong> 4 rounds included<br>
-              <strong>Timeline:</strong> 2&ndash;4 weeks<br>
-              <strong>Payment:</strong> 40% start, 30% design approval, 30% launch<br>
-              <strong>Not included:</strong> Custom backend ERP, paid SaaS fees
-            </div>
-            <button type="button" class="btn-outline" style="width:100%;" onclick="choosePlan('LUMOWL SIGNATURE (€1,290+)')">Book Signature</button>
-          </div>
-        </div>
-      </div>
+  <section id="visuals" class="sec">
+    <div class="sec-num">02 / Visual direction</div><h2 class="sec-title">Made to stand out.</h2><p class="sec-sub">A selection of visual directions and studio projects. Concept imagery illustrates possibilities, not client results.</p>
+    <div class="grid3">
+      <div class="card"><div class="card-img-box"><img src="beforeafter.png" alt="Dark concept"></div><div class="card-body"><div><div class="card-kicker">WEB ARCHITECTURE</div><h3>Dark website design concept</h3><p>Premium digital presentation and bespoke high-contrast layouts.</p></div></div></div>
+      <div class="card"><div class="card-img-box"><img src="novo-cleaned.png" alt="Emblem"></div><div class="card-body"><div><div class="card-kicker">3D VISUAL IDENTITY</div><h3>3D emblem in gold and blue</h3><p>Dimensional emblems and signature brand assets crafted to shine.</p></div></div></div>
+      <div class="card"><div class="card-img-box"><img src="owl.png" alt="Sleepy Wise OWL"></div><div class="card-body"><div><div class="card-kicker">CHARACTER & STORY</div><h3>Sleepy Wise OWL</h3><p>In-house animated storytelling and character media.</p></div></div></div>
     </div>
+  </section>
 
+  <section id="packages" class="sec">
+    <div class="sec-num">03 / Website packages</div><h2 class="sec-title">Choose your starting point.</h2><p class="sec-sub">One-time project pricing. Final scope confirmed in writing before work begins. 50% off is limited to 5 spots each on Essential and Pro.</p>
+    <div class="promo-panel">
+      <div class="pill-gold">LUMOWL STUDIO PROMO OFFER · 50% OFF · 5 SPOTS</div>
+      <h3>A limited promotional rate for our first studio partners.</h3>
+      <p>Lumowl Essential and Lumowl Pro are 50% off for the first 5 eligible projects on each plan. In return, we ask for permission to present the completed website in the LUMOWL portfolio. Your exact scope, final price and portfolio permission are confirmed in writing before work begins.</p>
+      <div class="promo-meta"><span>5 spots per plan</span><span>Portfolio permission required</span><span>Written scope before start</span></div>
+    </div>
+    <div class="grid3">
+      <div class="pkg"><div><div class="card-kicker">SMALL BUSINESS</div><h3>Lumowl Essential</h3><div class="price-pair"><div class="price">€199</div><span class="standard-label">Standard price</span><span class="promo-price">50% OFF · 5 SPOTS · €99.50</span></div><ul><li>Up to 5 responsive pages</li><li>Mobile and speed optimization</li><li>Inquiry form</li><li>Basic on-page SEO</li><li>Analytics & Search Console setup</li><li>Social links</li><li>2 revision rounds</li><li>2–5 business days</li></ul><div class="pkg-note">Paid on delivery. Domain, paid hosting and copywriting excluded.</div></div><a href="#contact" class="btn-pkg" onclick="setPkg('Lumowl Essential — €199 (50% off promo: €99.50)')">Select Essential</a></div>
+      <div class="pkg pop"><div><span class="pkg-badge">Most popular</span><h3>Lumowl Pro</h3><div class="price-pair"><div class="price">€349</div><span class="standard-label">Standard price</span><span class="promo-price">50% OFF · 5 SPOTS · €174.50</span></div><ul><li>Custom design, up to 8–10 pages</li><li>Interactive motion & scroll animation</li><li>Technical SEO foundations</li><li>Inquiry or booking integration</li><li>Conversion & analytics tracking</li><li>Core visual identity kit</li><li>3 revision rounds</li><li>5–7 business days</li></ul><div class="pkg-note">50% deposit / 50% pre-launch. Domain and paid subscriptions excluded.</div></div><a href="#contact" class="btn-pkg" onclick="setPkg('Lumowl Pro — €349 (50% off promo: €174.50)')">Select Pro</a></div>
+      <div class="pkg"><div><div class="card-kicker">PREMIUM</div><h3>Lumowl Signature</h3><div class="price-pair"><div class="price">€699</div></div><ul><li>Tailored UI/UX experience</li><li>Custom 3D visuals & motion</li><li>Advanced service showcase</li><li>EN / SR / DE structure</li><li>Social & lead integrations</li><li>SEO & analytics configuration</li><li>4 revision rounds</li><li>2–4 weeks</li></ul><div class="pkg-note">40% start / 30% design approval / 30% launch. Custom ERP and paid SaaS excluded.</div></div><a href="#contact" class="btn-pkg" onclick="setPkg('Lumowl Signature — €699')">Select Signature</a></div>
+    </div>
+    <p style="font-size:12px; color:#64748B; margin-top:18px;">*Timelines start after scope approval, any agreed deposit and receipt of required materials. Complex projects may take longer.</p>
+  </section>
+
+  <section id="rates" class="sec">
+    <div class="sec-num">04 / 3D studio rates</div><h2 class="sec-title">Visual assets, built to shine.</h2><p class="sec-sub">Final price depends on complexity, revisions and commercial usage rights. 50% deposit. Source files by agreement.</p>
+    <div class="rates-grid">
+      <div class="rate-item"><div><h4>3D Logo</h4><p>Emblem or mascot render, transparent PNGs, 2 revisions · 4–6 days</p></div><div class="rate-price">€29–99</div></div>
+      <div class="rate-item"><div><h4>3D Product Render</h4><p>Studio lighting, 3 high-res angles, 2 revisions · 3–5 days</p></div><div class="rate-price">€49–149</div></div>
+      <div class="rate-item"><div><h4>3D Animation</h4><p>5–15 second loop or reveal, 1080p/4K, 2 revisions · 7–12 days</p></div><div class="rate-price">€99–399+</div></div>
+      <div class="rate-item"><div><h4>3D Brand Visual Pack</h4><p>Logo, 4 hero visuals, banner kit, 3 revisions · 7–10 days</p></div><div class="rate-price">€149–349</div></div>
+    </div>
+  </section>
+  <section class="sec" style="padding-bottom: 20px;">
     <div class="care-banner">
-      <div>
-        <span class="badge" style="margin-bottom:8px;">Optional Monthly Care</span>
-        <h3 style="font-family:'Cinzel',Georgia,serif;color:#F5D576;font-size:1.45rem;">LUMOWL CARE &mdash; &euro;49&ndash;149 / month</h3>
-        <p style="color:#E2E8F0;font-size:0.96rem;margin-top:4px;font-weight:600;">Protect your investment&mdash;never worry about updates, speed, or downtime.</p>
-        <p style="color:#94A3B8;font-size:0.86rem;margin-top:4px;">Technical maintenance &bull; Regular backups &amp; uptime checks &bull; Defined monthly content updates &bull; Priority support</p>
+      <div style="max-width: 720px;">
+        <div class="pill-gold">OPTIONAL MONTHLY CARE</div>
+        <h3 style="font-size: 26px; font-weight: 900; color: #FBBF24; margin-bottom: 8px;">LUMOWL CARE — FROM €19 / MONTH</h3>
+        <p style="color: #F8FAFC; font-weight: 600; font-size: 15px; margin-bottom: 6px;">Protect your investment—never worry about updates, speed, or technical upkeep.</p>
+        <p style="color: #94A3B8; font-size: 13px;">Scheduled security checks • Cloud backups • Monthly content updates • Email support within 24h</p>
       </div>
-      <button type="button" class="btn-outline" onclick="choosePlan('LUMOWL CARE (€49–149/mo)')">Add Care Plan</button>
+      <button type="button" id="care-toggle-btn" onclick="toggleCare()" class="btn-outline">Add Care Plan ▾</button>
     </div>
-  </section>
-  <section id="pricing-3d">
-    <div class="sec-head">
-      <h2>3D Design &amp; Visual Studio</h2>
-      <p>Standalone 3D visual assets crafted to elevate your brand, ads, and product launches.</p>
+
+    <div id="care-drawer" style="display:none; margin-top:24px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:20px;">
+      <div class="pkg" style="padding:26px;">
+        <div><div class="card-kicker">ESSENTIAL</div><h4 style="font-size:20px; font-weight:800;">Care Essential</h4><div class="price" style="font-size:32px; margin:8px 0 16px;">€19<span style="font-size:14px; color:#94A3B8; font-weight:600;"> / mo</span></div><ul><li>Monthly security & SSL checks</li><li>Bi-weekly cloud backups</li><li>Core technical maintenance</li><li>Email support (within 24h)</li></ul></div>
+        <button type="button" onclick="addCare('Care Essential (€19/mo)')" class="btn-pkg" style="border:none; width:100%; cursor:pointer; color:#FFF;">Select Essential</button>
+      </div>
+      <div class="pkg pop" style="padding:26px;">
+        <div><span class="pkg-badge">Recommended</span><h4 style="font-size:20px; font-weight:800;">Care Growth</h4><div class="price" style="font-size:32px; margin:8px 0 16px;">€39<span style="font-size:14px; color:#94A3B8; font-weight:600;"> / mo</span></div><ul><li>Weekly cloud backups</li><li>Up to 2 hrs/mo content updates</li><li>Monthly speed & mobile tuning</li><li>Priority email support (within 24h)</li></ul></div>
+        <button type="button" onclick="addCare('Care Growth (€39/mo)')" class="btn-pkg" style="border:none; width:100%; cursor:pointer;">Select Growth</button>
+      </div>
+      <div class="pkg" style="padding:26px;">
+        <div><div class="card-kicker">FULL CARE</div><h4 style="font-size:20px; font-weight:800;">Care Priority</h4><div class="price" style="font-size:32px; margin:8px 0 16px;">€59<span style="font-size:14px; color:#94A3B8; font-weight:600;"> / mo</span></div><ul><li>Up to 5 hrs/mo updates & new sections</li><li>Monthly SEO & Analytics report</li><li>Domain, DNS & Cloudflare management</li><li>Priority email support (within 24h)</li></ul></div>
+        <button type="button" onclick="addCare('Care Priority (€59/mo)')" class="btn-pkg" style="border:none; width:100%; cursor:pointer; color:#FFF;">Select Priority</button>
+      </div>
     </div>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>3D Service</th>
-            <th>Deliverables &amp; Scope</th>
-            <th>Starting Price</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>3D Logo</strong></td>
-            <td>Custom 3D emblem/mascot render, transparent PNGs, 2 revision rounds (4&ndash;6 days)</td>
-            <td><strong style="color:#F5D576;">&euro;149&ndash;249</strong></td>
-          </tr>
-          <tr>
-            <td><strong>3D Product Render</strong></td>
-            <td>Photorealistic studio lighting scene, 3 high-res angles, 2 revisions (3&ndash;5 days)</td>
-            <td><strong style="color:#F5D576;">&euro;99&ndash;199</strong></td>
-          </tr>
-          <tr>
-            <td><strong>3D Animation</strong></td>
-            <td>5&ndash;15 sec loop or promo reveal (1080p/4K), 2 revisions (7&ndash;12 days)</td>
-            <td><strong style="color:#F5D576;">&euro;250&ndash;500+</strong></td>
-          </tr>
-          <tr>
-            <td><strong>3D Brand Visual Pack</strong></td>
-            <td>3D logo + 4 custom web/social 3D hero visuals + banner kit, 3 revisions (7&ndash;10 days)</td>
-            <td><strong style="color:#F5D576;">&euro;299&ndash;499</strong></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="table-note">*Final pricing depends on model complexity, revision rounds, and commercial usage rights. 50% deposit required to start; source files available upon agreement.</p>
   </section>
 
-  <section id="ventures" style="padding-top:30px;">
-    <div class="sec-head" style="margin-bottom:32px;">
-      <span class="badge" style="margin-bottom:10px;">Proof of Execution</span>
-      <h2 style="font-size:1.75rem;">In-House Ventures</h2>
-      <p>Alongside client work, we build and operate our own automated media and e-commerce brands.</p>
+  <section id="shop" class="sec">
+    <div class="sec-num">05 / E-commerce starter project</div>
+    <h2 class="sec-title">Your first online shop, without unnecessary complexity.</h2>
+    <p class="sec-sub">A focused starter shop for small businesses that want to present products online and receive orders directly.</p>
+    <div class="shop-panel">
+      <div>
+        <div class="pill-gold">LUMOWL SHOP · SEPARATE PROJECT</div>
+        <h3 style="font-size:28px;font-weight:900;line-height:1.2;margin:8px 0 12px;">Online shop — from €399</h3>
+        <p style="color:#CBD5E1;font-size:14px;">A clean, mobile-friendly storefront with product categories, product pages, shopping cart and order submission. The initial offer is designed around cash on delivery (COD) only. Card payments, payment-gateway integrations and advanced marketplace features are not included in this starter offer.</p>
+        <div class="shop-points"><span>Product catalogue & categories</span><span>Shopping cart</span><span>Order form / checkout</span><span>Cash on delivery</span><span>Mobile-first layout</span><span>Basic SEO setup</span></div>
+        <p style="font-size:12px;color:#94A3B8;margin-bottom:18px;">Final price depends on product count, catalogue structure and required admin workflow. Domain and any paid third-party services are quoted separately. Card-payment integration is outside this offer.</p>
+        <a href="#contact" class="btn-gold" onclick="setPkg('Lumowl Web Shop — from €399')">Discuss a web shop ↗</a>
+      </div>
+      <video src="glow-up.mp4" autoplay loop muted playsinline style="width:100%; border-radius:16px; mix-blend-mode:lighten; display:block;"></video>
+
     </div>
-    <div class="grid-2">
+  </section>
+
+  <section class="sec">
+    <div style="text-align: center; max-width: 680px; margin: 0 auto 44px;">
+      <h2 class="sec-title">IN-HOUSE VENTURES</h2>
+      <p style="color: #94A3B8; font-size: 16px;">Alongside client work, we build and operate our own automated media and e-commerce brands.</p>
+    </div>
+    <div class="ventures-grid">
       <div class="venture-card">
         <img src="owl.png" alt="Sleepy Wise Owl">
         <div>
-          <h4>Sleepy Wise Owl</h4>
-          <p>Original 3D animated storytelling and evergreen short-form media across YouTube, TikTok, and Reels.</p>
-          <a id="ytLink" target="_blank" class="venture-link">Explore Media Brand &rarr;</a>
+          <h3 style="font-size: 20px; font-weight: 800; margin-bottom: 8px;">Sleepy Wise Owl</h3>
+          <p style="color: #94A3B8; font-size: 14px; margin-bottom: 12px;">Original 3D animated storytelling and evergreen short-form media across YouTube, TikTok, and Reels.</p>
+          <a href="#visuals" style="color: #F59E0B; font-size: 14px; font-weight: 700;">Explore Media Brand →</a>
         </div>
       </div>
       <div class="venture-card">
-        <img src="cards.png" alt="Magic Moments Cards">
+        <img src="magic.png" alt="Magic Moments Cards">
         <div>
-          <h4>Magic Moments Cards</h4>
-          <p>Our official Zazzle storefront offering bespoke greeting cards, milestone keepsakes, and instant digital printables.</p>
-          <a id="zazzleLink" target="_blank" class="venture-link">Visit Zazzle Storefront &rarr;</a>
+          <h3 style="font-size: 20px; font-weight: 800; margin-bottom: 8px;">Magic Moments Cards</h3>
+          <p style="color: #94A3B8; font-size: 14px; margin-bottom: 12px;">Our official Zazzle storefront offering bespoke greeting cards, milestone keepsakes, and instant digital printables.</p>
+          <a href="https://www.zazzle.com/mbr/238413702849408639" target="_blank" rel="noopener" style="color: #F59E0B; font-size: 14px; font-weight: 700;">Visit Zazzle Storefront →</a>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="contact">
-    <div class="sec-head">
-      <h2>Start Your Project</h2>
-      <p>Select your package, timeline, or book a direct 15-minute discovery call.</p>
-    </div>
+  <section id="contact" class="sec">
+    <div class="sec-num">06 / Start a project</div>
+    <h2 class="sec-title">Let's build something exceptional.</h2>
+    <p class="sec-sub">Tell us about your business and your goals. We will review your brief and get back to you within 4 business hours.</p>
     <div class="contact-grid">
-      <div class="contact-box">
-        <form onsubmit="handleProjectSubmit(event)">
-          <label>Your Name / Company</label>
-          <input type="text" id="cName" placeholder="e.g. Mark / Apex Studio" required />
-          <label>Email Address</label>
-          <input type="email" id="cEmail" placeholder="you@example.com" required />
-          <label>Selected Package / Service</label>
-          <select id="cService">
-            <option value="LUMOWL START (€349)">LUMOWL START (&euro;349)</option>
-            <option value="LUMOWL PRO (€749)">LUMOWL PRO (&euro;749) &mdash; Most Popular</option>
-            <option value="LUMOWL SIGNATURE (€1,290+)">LUMOWL SIGNATURE (&euro;1,290+)</option>
-            <option value="LUMOWL CARE (€49–149/mo)">LUMOWL CARE (&euro;49&ndash;149/mo)</option>
-            <option value="3D Design Service (€99–500+)">3D Design Service (&euro;99&ndash;500+)</option>
-          </select>
-          <label>Target Launch Timeline</label>
-          <select id="cTimeline">
-            <option>As soon as possible (5&ndash;10 days)</option>
-            <option>Within 2&ndash;4 weeks</option>
-            <option>Flexible / Exploring options</option>
-          </select>
-          <label>Project Brief &amp; Goals</label>
-          <textarea id="cMsg" rows="4" placeholder="Tell us about your business, pages needed, or 3D idea..." required></textarea>
-          <button type="submit" class="btn-gold" style="width:100%;">Send Project Inquiry &#10022;</button>
-          <div id="formStatus" class="form-status">Inquiry prepared! Opening your email client, or write directly to <strong>lumowlstudio@gmail.com</strong>.</div>
-        </form>
+      <div class="form-card">
+        <div class="field-wrap">
+          <div class="field-lbl">Your Name / Company</div>
+          <input type="text" id="cname" class="field-inp" placeholder="e.g. Mark / Apex Studio">
+        </div>
+        <div class="field-wrap">
+          <div class="field-lbl">Email Address</div>
+          <input type="email" id="cemail" class="field-inp" placeholder="you@example.com">
+        </div>
+        <div class="field-wrap">
+          <div class="field-lbl">Selected Package / Service</div>
+          <div id="pkg-box"></div>
+        </div>
+        <div class="field-wrap">
+          <div class="field-lbl">Target Launch Timeline</div>
+          <div id="time-box"></div>
+        </div>
+        <div class="field-wrap">
+          <div class="field-lbl">Project Brief & Goals</div>
+          <textarea id="cbrief" class="field-inp" rows="4" placeholder="Tell us about your business, pages needed, or 3D idea..."></textarea>
+        </div>
+        <button type="button" class="btn-submit" onclick="sendInquiry()">Send Project Inquiry ✦</button>
       </div>
 
-      <div class="call-box">
-        <span class="badge" style="margin-bottom:14px;">Direct Access</span>
-        <h3 style="font-family:'Cinzel',Georgia,serif;font-size:1.55rem;color:#fff;margin-bottom:12px;">Prefer a Direct Conversation?</h3>
-        <p style="color:#CBD5E1;font-size:0.94rem;margin-bottom:22px;">Skip back-and-forth emails. Book a quick 15-minute discovery call or message our studio directly to discuss scope, timeline, and custom concepts.</p>
-        <a id="waBtn" target="_blank" class="btn-gold" style="width:100%;margin-bottom:12px;">Book a 15-Min Discovery Call</a>
-        <a href="mailto:lumowlstudio@gmail.com" class="btn-outline" style="width:100%;">Email: lumowlstudio@gmail.com</a>
-        <p style="color:#94A3B8;font-size:0.82rem;margin-top:20px;border-top:1px solid var(--border);padding-top:16px;"><strong style="color:#F5D576;">Response Guarantee:</strong> Every inquiry receives a personalized response within 4 business hours.</p>
+      <div class="direct-card">
+        <div class="pill-gold">DIRECT ACCESS</div>
+        <h3 style="font-size: 28px; font-weight: 900; line-height: 1.2; margin-bottom: 14px;">PREFER A DIRECT <span style="color: #F59E0B;">CONVERSATION?</span></h3>
+        <p style="color: #CBD5E1; font-size: 15px; margin-bottom: 26px;">Skip back-and-forth emails. Book a quick 15-minute discovery call or message our studio directly to discuss scope, timeline, and custom concepts.</p>
+        <a href="https://wa.me/381637741122?text=Hi%20LumOwl%20Studio,%20I%20would%20like%20to%20book%20a%2015-min%20discovery%20call." target="_blank" rel="noopener" class="btn-block-gold">Book a 15-Min Discovery Call</a>
+        <a href="mailto:contact@lumowlstudio.com" class="btn-block-dark">Email: contact@lumowlstudio.com</a>
+        <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 18px; font-size: 13px; color: #94A3B8;">
+          <strong style="color: #F59E0B;">Response Guarantee:</strong> Every inquiry receives a personalized response within 4 business hours.
+        </div>
       </div>
     </div>
   </section>
+</main>
 
-  <footer>
-    <div class="socials">
-      <a id="fZazzle" target="_blank">Magic Moments Cards</a>
-      <a id="fIg" target="_blank">Instagram</a>
-      <a id="fFb" target="_blank">Facebook</a>
-      <a id="fTt" target="_blank">TikTok</a>
-    </div>
-    <p>&copy; 2026 LUMOWL Studio. All rights reserved.</p>
-  </footer>
+<footer>
+  <div class="wrap">© 2026 LUMOWL Studio · Digital experiences. Distinctive brands.</div>
+</footer>
 
-  <script>
-    document.getElementById("gfonts").href = "https://fonts.googleapis" + ".com/css2?family=Cinzel:wght@600;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap";
-    const zUrl = "https://www.zazzle" + ".com/mbr/238413702849408639";
-    document.getElementById("zazzleLink").href = zUrl;
-    document.getElementById("fZazzle").href = zUrl;
-    document.getElementById("ytLink").href = "https://www.youtube" + ".com";
-    document.getElementById("fIg").href = "https://www.instagram" + ".com/lumowlstudio";
-    document.getElementById("fFb").href = "https://www.facebook" + ".com/profile.php?id=61597811577110";
-    document.getElementById("fTt").href = "https://www.tiktok" + ".com/@user6178003800462";
-    document.getElementById("waBtn").href = "mailto:lumowlstudio@https://gmail.com";
-
-    function choosePlan(planName) {
-      const sel = document.getElementById("cService");
-      for (let i = 0; i < sel.options.length; i++) {
-        if (sel.options[i].value === planName) { sel.selectedIndex = i; break; }
-      }
-      document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
-    }
-
-    function handleProjectSubmit(e) {
-      e.preventDefault();
-      const name = document.getElementById("cName").value;
-      const email = document.getElementById("cEmail").value;
-      const service = document.getElementById("cService").value;
-      const timeline = document.getElementById("cTimeline").value;
-      const msg = document.getElementById("cMsg").value;
-      document.getElementById("formStatus").style.display = "block";
-      const subject = encodeURIComponent("New Inquiry: " + service + " - " + name);
-      const body = encodeURIComponent("Name/Company: " + name + "\nEmail: " + email + "\nPackage: " + service + "\nTimeline: " + timeline + "\n\nProject Brief:\n" + msg);
-      window.location.href = "mailto:lumowlstudio@https://gmail.com" + subject + "&body=" + body;
-    }
-
-    const c = document.getElementById("heroCard");
-    if (c) {
-      c.addEventListener("mousemove", e => {
-        const r = c.getBoundingClientRect();
-        c.style.transform = `rotateY(${((e.clientX - r.left)/r.width - 0.5)*14}deg) rotateX(${-((e.clientY - r.top)/r.height - 0.5)*14}deg)`;
-      });
-      c.addEventListener("mouseleave", () => c.style.transform = "rotateY(0) rotateX(0)");
-    }
-    document.querySelectorAll(".tilt-card").forEach(el => {
-      el.addEventListener("mousemove", e => {
-        const r = el.getBoundingClientRect();
-        el.style.transform = `perspective(900px) rotateY(${((e.clientX - r.left)/r.width - 0.5)*7}deg) rotateX(${-((e.clientY - r.top)/r.height - 0.5)*7}deg) translateY(-4px)`;
-      });
-      el.addEventListener("mouseleave", () => el.style.transform = "none");
+<script>
+  (function() {
+    var s1 = document.createElement('select');
+    s1.id = 'cpkg'; s1.className = 'field-inp';
+    ['Lumowl Essential — €199 (50% off promo: €99.50)', 'Lumowl Pro — €349 (50% off promo: €174.50)', 'Lumowl Signature — €699', 'Lumowl Web Shop — from €399 (cash on delivery)', 'LUMOWL CARE (€19–59/mo)', '3D Brand Identity / Logo', 'Motion & Launch Visuals'].forEach(function(t) {
+      var o = document.createElement('option'); o.text = t; o.value = t; s1.add(o);
     });
-  </script>
+    s1.selectedIndex = 1;
+    document.getElementById('pkg-box').appendChild(s1);
+
+    var s2 = document.createElement('select');
+    s2.id = 'ctime'; s2.className = 'field-inp';
+    ['As soon as possible (2–7 days)', 'Within 2–4 weeks', 'Flexible / Exploring options'].forEach(function(t) {
+      var o = document.createElement('option'); o.text = t; o.value = t; s2.add(o);
+    });
+    document.getElementById('time-box').appendChild(s2);
+  })();
+
+  function setPkg(name) {
+    var s = document.getElementById('cpkg');
+    for (var i = 0; i < s.options.length; i++) {
+      if (s.options[i].text === name) { s.selectedIndex = i; return; }
+    }
+    var opt = document.createElement('option'); opt.text = name; opt.value = name;
+    s.add(opt); s.selectedIndex = s.options.length - 1;
+  }
+
+  function toggleCare() {
+    var d = document.getElementById('care-drawer');
+    d.style.display = (d.style.display === 'none' || d.style.display === '') ? 'grid' : 'none';
+  }
+
+  function addCare(careName) {
+    var s = document.getElementById('cpkg');
+    var base = s.options[s.selectedIndex].text.split(' + Care')[0];
+    setPkg(base + ' + ' + careName);
+    var btn = document.getElementById('care-toggle-btn');
+    btn.innerText = '✓ ' + careName + ' Added';
+    btn.style.borderColor = '#F59E0B';
+    btn.style.color = '#F59E0B';
+    document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+  }
+
+      function sendInquiry() {
+    var btn = document.querySelector('.btn-submit');
+    var name = document.getElementById('cname').value || 'Not specified';
+    var email = document.getElementById('cemail').value || 'Not specified';
+    var pkg = document.getElementById('cpkg').value || 'Custom project';
+    var time = document.getElementById('ctime').value || 'Flexible';
+    var brief = document.getElementById('cbrief').value || '';
+
+    if (email === 'Not specified' || !email.includes('@')) {
+      alert('Please enter a valid email address.');
+      return;
+    }
+
+    btn.innerText = 'sending...';
+    btn.disabled = true;
+
+    var url = ['https://api', 'web3forms', 'si/submit'].join('.');
+
+
+
+    fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+access_key: 'pk_2267e45d7fcb781defec8d2e3af31433',
+
+        _subject: 'New Inquiry: ' + pkg + ' — ' + name,
+        Name_or_Company: name,
+        Email: email,
+        Selected_Package: pkg,
+        Target_Timeline: time,
+        Project_Brief: brief
+      })
+    })
+    .then(function(res) { return res.json(); })
+    .then(function(data) {
+      if (data.success === 'true' || data.success === true) {
+        btn.innerText = '✓ Inquiry Sent! We will reply within 4h.';
+        btn.style.background = '#10B981';
+        btn.style.color = '#FFFFFF';
+      } else {
+        btn.innerText = 'Error — Please try again';
+        btn.disabled = false;
+      }
+    })
+    .catch(function() {
+      btn.innerText = 'Send Project Inquiry ✦';
+      btn.disabled = false;
+    });
+  }
+</script>
 </body>
 </html>
