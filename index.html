@@ -129,6 +129,30 @@
   .btn-block-gold { display: block; text-align: center; background: #F59E0B; color: #07090E; font-weight: 900; font-size: 15px; padding: 16px; border-radius: 12px; margin-bottom: 14px; }
   .btn-block-dark { display: block; text-align: center; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.18); color: #FFF; font-weight: 700; font-size: 14px; padding: 15px; border-radius: 12px; margin-bottom: 26px; }
   footer { border-top: 1px solid rgba(255,255,255,0.08); padding: 36px 0; color: #64748B; font-size: 13px; text-align: center; }
+ /* MOBILE FIX START */
+.grid3 > *, .demos-grid > *, .hero > *, .rates-grid > *, .ventures-grid > *, .contact-grid > *, .shop-panel > * { min-width: 0; }
+@media (max-width: 900px) {
+  html, body { max-width: 100%; overflow-x: clip; }
+  header, .wrap, section, footer { max-width: 100%; }
+  .hero, .grid3, .demos-grid, .rates-grid, .ventures-grid, .contact-grid, .shop-panel {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 20px;
+  }
+  .hero h1 { font-size: 34px; line-height: 1.1; }
+  .nav-links { display: none; }
+  .logo-area { gap: 14px; font-size: 22px; }
+  .logo-area img { width: 64px; height: 64px; border-radius: 16px; zoom: 1 !important;}
+  .card, .pkg, .venture-card, .form-card, .direct-card { width: 100%; max-width: 100%; }
+  .card h3, .hero h1, .venture-card h3, .pkg h3 { overflow-wrap: break-word; word-break: normal; }
+}
+@media (max-width: 520px) {
+  .wrap { padding: 0 16px; }
+  .hero { padding: 32px 0; }
+  .hero h1 { font-size: 30px; }
+  .sec-title { font-size: 28px; }
+  .venture-card { flex-direction: column; align-items: flex-start; }
+}
+/* MOBILE FIX END */
 </style>
 </head>
 <body>
