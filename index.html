@@ -88,8 +88,10 @@
   .sec-sub { color: #94A3B8; font-size: 16px; max-width: 640px; margin-bottom: 42px; }
   .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
   .card { background: #0D111A; border: 1px solid rgba(255,255,255,0.09); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; }
-  .card-img-box { width: 100%; height: 280px; background: #090C14; border-bottom: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; padding: 12px; }
-  .card-img-box img { width: 100%; height: 100%; object-fit: contain; border-radius: 10px; }
+  .card-img-box { width: 100%; height: 280px; background: #090C14; border-bottom: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; padding: 12px; overflow: hidden; }
+  .card-img-box img, .card-img-box video { width: 100%; height: 100%; border-radius: 10px; display: block; }
+  .card-img-box img { object-fit: contain; }
+  .card-img-box video { object-fit: cover; }
   .img-center { width: 100%; height: 100%; border-radius: 10px; background-image: url("brand.png"); background-position: center; background-repeat: no-repeat; background-size: contain; }
   .card-body { padding: 26px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
   .card-kicker { color: #F59E0B; font-size: 12px; font-weight: 800; margin-bottom: 8px; }
@@ -151,7 +153,7 @@
       <div class="trust-strip"><span>✦ From 2 business days*</span><span>✦ Fixed milestones</span><span>✦ Mobile-first design</span><span>✦ SEO foundations</span></div>
     </div>
     <div class="hero-media">
-      <img src="sfera.png" alt="LUMOWL Studio 3D Sphere">
+      <img src="web.png" alt="LUMOWL Studio Web Showcase">
       <div class="hero-caption"><strong>We turn first impressions into long-term partnerships.</strong><span>Websites · 3D Design · Digital Branding</span></div>
     </div>
   </section>
@@ -159,16 +161,9 @@
   <section id="services" class="sec">
     <div class="sec-num">01 / Capabilities</div><h2 class="sec-title">Digital presence, engineered.</h2><p class="sec-sub">From first impression to client inquiry.</p>
     <div class="grid3">
-      <div class="card"><div class="card-img-box"><img src="web.png" alt="Websites"></div><div class="card-body"><div><div class="card-kicker">01 / WEB</div><h3>High-converting websites</h3><p>Custom websites, landing pages, mobile-first layouts, clear calls to action and inquiry flows.</p></div><a href="#packages" class="card-link">Explore packages →</a></div></div>
-      <div class="card"><div class="card-img-box"><img
-  src="./brand.png"
-  alt="LUMOWL Studio 3D Brand Identity"
-  loading="lazy"
-  decoding="async"
-  onerror="this.onerror=null; this.src='https://raw.githubusercontent.com/lumowlstudio-png/lumowl-site/main/brand.png';"
->
-</div><div class="card-body"><div><div class="card-kicker">02 / 3D</div><h3>3D brand identity</h3><p>Signature emblems, product renders and visual assets for websites, campaigns and social media.</p></div><a href="#rates" class="card-link">View 3D rates →</a></div></div>
-      <div class="card"><div class="card-img-box"><video src="fire-burger.mp4" autoplay loop muted playsinline style="width:100%; height:100%; object-fit:cover; display:block;"></video>
+      <div class="card"><div class="card-img-box"><video src="powersweet.mp4" autoplay loop muted playsinline></video></div><div class="card-body"><div><div class="card-kicker">01 / WEB</div><h3>High-converting websites</h3><p>Custom websites, landing pages, mobile-first layouts, clear calls to action and inquiry flows.</p></div><a href="#packages" class="card-link">Explore packages →</a></div></div>
+      <div class="card"><div class="card-img-box"><video src="powersuite.mp4" autoplay loop muted playsinline></video></div><div class="card-body"><div><div class="card-kicker">02 / 3D</div><h3>3D brand identity</h3><p>Signature emblems, product renders and visual assets for websites, campaigns and social media.</p></div><a href="#rates" class="card-link">View 3D rates →</a></div></div>
+      <div class="card"><div class="card-img-box"><video src="fire-burger.mp4" autoplay loop muted playsinline></video>
 </div><div class="card-body"><div><div class="card-kicker">03 / MOTION</div><h3>Motion & launch visuals</h3><p>Scroll animation, product reveals and launch visuals. Explore billboard, unboxing, miniature-world and space-inspired concepts.</p></div><a href="#contact" class="card-link">Request a scope →</a></div></div>
     </div>
   </section>
@@ -241,7 +236,7 @@
     </a>
 
     <a href="https://perionicademo.vercel.app" target="_blank" rel="noopener" style="display: block; padding: 22px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.03); text-decoration: none; color: inherit;">
-      <div class="card-kicker">Car Wash • Auto Detailing</div>
+      <div class="card-kicker">Car Wash &amp; Auto Detailing</div>
       <h3 style="margin: 8px 0 6px 0; font-size: 19px;">Car Wash &amp; Auto Detailing ↗</h3>
       <p style="margin: 0; font-size: 14px; opacity: 0.75;">Interactive before/after comparison slider, 9H ceramic packages &amp; booking.</p>
     </a>
@@ -452,7 +447,7 @@
     document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
   }
 
-      function sendInquiry() {
+  function sendInquiry() {
     var btn = document.querySelector('.btn-submit');
     var name = document.getElementById('cname').value || 'Not specified';
     var email = document.getElementById('cemail').value || 'Not specified';
@@ -470,14 +465,11 @@
 
     var url = ['https://api', 'web3forms', 'si/submit'].join('.');
 
-
-
     fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({
-access_key: 'pk_2267e45d7fcb781defec8d2e3af31433',
-
+        access_key: 'pk_2267e45d7fcb781defec8d2e3af31433',
         _subject: 'New Inquiry: ' + pkg + ' — ' + name,
         Name_or_Company: name,
         Email: email,
