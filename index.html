@@ -532,26 +532,24 @@
   }
 </script>
  <!-- =====================================================================
-     LUMOWL STUDIO — ONE-SHOT SR / RU / EN SWITCHER SA ZASTAVICAMA
-     Nalepi tačno između </script> i </body> u index.html.
-     Prevodi 100% celog sajta automatski (Google Translate bez gornje trake).
+     LUMOWL STUDIO — SR (LATINICA) / RU / EN SWITCHER (GORE IZNAD CTA)
      ===================================================================== -->
 <style>
   .lumowl-lang-dock {
     position: fixed;
-    right: 18px;
-    bottom: 18px;
-    z-index: 99999;
+    top: 14px;
+    right: 24px;
+    z-index: 999999;
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    padding: 5px;
+    padding: 4px;
     border-radius: 999px;
-    background: rgba(9, 12, 20, 0.88);
+    background: rgba(9, 12, 20, 0.92);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(245, 158, 11, 0.42);
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   }
 
@@ -559,16 +557,16 @@
     appearance: none;
     border: 0;
     background: transparent;
-    color: rgba(255, 255, 255, 0.82);
+    color: rgba(255, 255, 255, 0.85);
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.06em;
-    padding: 7px 11px;
+    padding: 5px 10px;
     border-radius: 999px;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
     transition: background 0.2s ease, color 0.2s ease;
   }
 
@@ -580,7 +578,7 @@
   .lumowl-lang-btn.active {
     background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
     color: #090c14;
-    box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
   }
 
   .lumowl-flag {
@@ -594,8 +592,10 @@
 
   /* Sakriva Google Translate gornju traku i popup */
   #google_translate_element,
+  .goog-te-banner-frame,
   .goog-te-banner-frame.skiptranslate,
   iframe.goog-te-banner-frame,
+  iframe.skiptranslate,
   .goog-te-balloon-frame,
   #goog-gt-tt,
   .goog-tooltip,
@@ -603,19 +603,22 @@
     display: none !important;
     visibility: hidden !important;
     opacity: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
+    height: 0 !important;
+    max-height: 0 !important;
+    pointer-events: none !important;
   }
-  body {
-    top: 0px !important;
+  html, body {
+    top: 0 !important;
+    position: static !important;
+    margin-top: 0 !important;
   }
-  .skiptranslate {
-    font-size: 0 !important;
+  body > .skiptranslate {
+    display: none !important;
   }
 
   @media (max-width: 640px) {
-    .lumowl-lang-dock { right: 12px; bottom: 12px; padding: 4px; }
-    .lumowl-lang-btn { padding: 6px 9px; font-size: 10px; gap: 4px; }
+    .lumowl-lang-dock { top: 10px; right: 12px; padding: 3px; }
+    .lumowl-lang-btn { padding: 4px 8px; font-size: 10px; gap: 4px; }
   }
 </style>
 
@@ -662,15 +665,48 @@
   }
 
   (function () {
+    const CYR_TO_LAT = {
+      'Љ': 'Lj', 'Њ': 'Nj', 'Џ': 'Dž', 'љ': 'lj', 'nj': 'nj', 'њ': 'nj', 'џ': 'dž',
+      'А': 'A', 'Б': 'B', 'В': 'V', 'Г': 'G', 'Д': 'D', 'Ђ': 'Đ', 'Е': 'E', 'Ж': 'Ž',
+      'З': 'Z', 'И': 'I', 'Ј': 'J', 'К': 'K', 'Л': 'L', 'М': 'M', 'Н': 'N', 'О': 'O',
+      'П': 'P', 'Р': 'R', 'С': 'S', 'Т': 'T', 'Ћ': 'Ć', 'У': 'U', 'Ф': 'F', 'Х': 'H',
+      'Ц': 'C', 'Ч': 'Č', 'Ш': 'Š',
+      'а': 'a', 'б': 'b', 'в': 'v', 'г': 'g', 'д': 'd', 'ђ': 'đ', 'е': 'e', 'ж': 'ž',
+      'з': 'z', 'и': 'i', 'ј': 'j', 'к': 'k', 'л': 'l', 'м': 'm', 'н': 'n', 'о': 'o',
+      'п': 'p', 'р': 'r', 'с': 's', 'т': 't', 'ћ': 'ć', 'у': 'u', 'ф': 'f', 'х': 'h',
+      'ц': 'c', 'ч': 'č', 'ш': 'š'
+    };
+
+    function toLatin(str) {
+      return str.replace(/Љ|Њ|Џ|љ|њ|џ|[А-Яа-яЂђЖжЗзЧчШшЋћ]/g, (ch) => CYR_TO_LAT[ch] || ch);
+    }
+
+    function transliterateDomToLatin() {
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          const parent = node.parentElement;
+          if (!parent) return NodeFilter.FILTER_REJECT;
+          if (parent.closest('.notranslate, script, style, noscript')) return NodeFilter.FILTER_REJECT;
+          return /[А-Яа-яЂђЖжЗзЧчШшЋћЉЊЏљњџ]/.test(node.nodeValue)
+            ? NodeFilter.FILTER_ACCEPT
+            : NodeFilter.FILTER_REJECT;
+        }
+      });
+      let n;
+      while ((n = walker.nextNode())) {
+        n.nodeValue = toLatin(n.nodeValue);
+      }
+    }
+
     function setActiveBtn(lang) {
-      document.querySelectorAll('.lumowl-lang-btn').forEach(function (btn) {
+      document.querySelectorAll('.lumowl-lang-btn').forEach((btn) => {
         btn.classList.toggle('active', btn.dataset.setLang === lang);
       });
     }
 
     function setGoogleCookie(lang) {
-      var val = lang === 'en' ? '/en/en' : '/en/' + lang;
-      var host = window.location.hostname;
+      const val = lang === 'en' ? '/en/en' : '/en/' + lang;
+      const host = window.location.hostname;
       document.cookie = 'googtrans=' + val + ';path=/';
       if (host && host.indexOf('.') !== -1) {
         document.cookie = 'googtrans=' + val + ';path=/;domain=.' + host.replace(/^www\./, '');
@@ -682,27 +718,42 @@
       setActiveBtn(lang);
       setGoogleCookie(lang);
 
-      var combo = document.querySelector('.goog-te-combo');
+      const combo = document.querySelector('.goog-te-combo');
       if (combo) {
         combo.value = lang === 'en' ? '' : lang;
         combo.dispatchEvent(new Event('change'));
         if (lang === 'en') {
           window.location.reload();
+        } else if (lang === 'sr') {
+          setTimeout(transliterateDomToLatin, 600);
+          setTimeout(transliterateDomToLatin, 1800);
         }
       } else {
         window.location.reload();
       }
     }
 
-    document.querySelectorAll('.lumowl-lang-btn').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        applyFullSiteLang(btn.dataset.setLang);
-      });
+    document.querySelectorAll('.lumowl-lang-btn').forEach((btn) => {
+      btn.addEventListener('click', () => applyFullSiteLang(btn.dataset.setLang));
     });
 
-    setActiveBtn(localStorage.getItem('lumowl_lang') || 'en');
+    const currentLang = localStorage.getItem('lumowl_lang') || 'en';
+    setActiveBtn(currentLang);
+
+    if (currentLang === 'sr') {
+      const observer = new MutationObserver(() => {
+        if ((localStorage.getItem('lumowl_lang') || 'en') === 'sr') {
+          transliterateDomToLatin();
+        }
+      });
+      observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+      setTimeout(transliterateDomToLatin, 500);
+      setTimeout(transliterateDomToLatin, 1800);
+    }
   })();
 </script>
 <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script>
 </body>
+</html>
+ <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script>
 </html>
