@@ -437,7 +437,7 @@
 </main>
 
 <footer>
-  <div class="wrap">© 2026 LUMOWL Studio · Digital experiences. Distinctive brands.</div>
+    <div class="wrap">© 2026 LUMOWL Studio · Digital experiences. Distinctive brands. · <a href="https://g.page/r/CTxFiLJluy6UEBM/review" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">Leave a Google Review</a></div>
 </footer>
 
 <script>
@@ -531,5 +531,178 @@
     });
   }
 </script>
+ <!-- =====================================================================
+     LUMOWL STUDIO — ONE-SHOT SR / RU / EN SWITCHER SA ZASTAVICAMA
+     Nalepi tačno između </script> i </body> u index.html.
+     Prevodi 100% celog sajta automatski (Google Translate bez gornje trake).
+     ===================================================================== -->
+<style>
+  .lumowl-lang-dock {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px;
+    border-radius: 999px;
+    background: rgba(9, 12, 20, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(245, 158, 11, 0.42);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  .lumowl-lang-btn {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 7px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .lumowl-lang-btn:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .lumowl-lang-btn.active {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: #090c14;
+    box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+  }
+
+  .lumowl-flag {
+    width: 16px;
+    height: 12px;
+    border-radius: 2px;
+    display: block;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.22);
+    flex-shrink: 0;
+  }
+
+  /* Sakriva Google Translate gornju traku i popup */
+  #google_translate_element,
+  .goog-te-banner-frame.skiptranslate,
+  iframe.goog-te-banner-frame,
+  .goog-te-balloon-frame,
+  #goog-gt-tt,
+  .goog-tooltip,
+  .goog-text-highlight {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  body {
+    top: 0px !important;
+  }
+  .skiptranslate {
+    font-size: 0 !important;
+  }
+
+  @media (max-width: 640px) {
+    .lumowl-lang-dock { right: 12px; bottom: 12px; padding: 4px; }
+    .lumowl-lang-btn { padding: 6px 9px; font-size: 10px; gap: 4px; }
+  }
+</style>
+
+<div id="google_translate_element" class="notranslate"></div>
+
+<div class="lumowl-lang-dock notranslate" role="group" aria-label="Language switcher">
+  <button type="button" class="lumowl-lang-btn" data-set-lang="sr" aria-label="Srpski">
+    <svg class="lumowl-flag" viewBox="0 0 24 16" aria-hidden="true">
+      <rect width="24" height="5.33" y="0" fill="#c6363c"/>
+      <rect width="24" height="5.33" y="5.33" fill="#0c4076"/>
+      <rect width="24" height="5.34" y="10.66" fill="#ffffff"/>
+    </svg>
+    <span>SR</span>
+  </button>
+
+  <button type="button" class="lumowl-lang-btn" data-set-lang="ru" aria-label="Русский">
+    <svg class="lumowl-flag" viewBox="0 0 24 16" aria-hidden="true">
+      <rect width="24" height="5.33" y="0" fill="#ffffff"/>
+      <rect width="24" height="5.33" y="5.33" fill="#0039a6"/>
+      <rect width="24" height="5.34" y="10.66" fill="#d52b1e"/>
+    </svg>
+    <span>RU</span>
+  </button>
+
+  <button type="button" class="lumowl-lang-btn" data-set-lang="en" aria-label="English">
+    <svg class="lumowl-flag" viewBox="0 0 24 16" aria-hidden="true">
+      <rect width="24" height="16" fill="#012169"/>
+      <path d="M0 0L24 16M24 0L0 16" stroke="#fff" stroke-width="3"/>
+      <path d="M0 0L24 16M24 0L0 16" stroke="#C8102E" stroke-width="1.5"/>
+      <path d="M12 0V16M0 8H24" stroke="#fff" stroke-width="5"/>
+      <path d="M12 0V16M0 8H24" stroke="#C8102E" stroke-width="3"/>
+    </svg>
+    <span>EN</span>
+  </button>
+</div>
+
+<script>
+  function googleTranslateElementInit() {
+    new google.translate.TranslateElement({
+      pageLanguage: 'en',
+      includedLanguages: 'sr,ru,en',
+      autoDisplay: false
+    }, 'google_translate_element');
+  }
+
+  (function () {
+    function setActiveBtn(lang) {
+      document.querySelectorAll('.lumowl-lang-btn').forEach(function (btn) {
+        btn.classList.toggle('active', btn.dataset.setLang === lang);
+      });
+    }
+
+    function setGoogleCookie(lang) {
+      var val = lang === 'en' ? '/en/en' : '/en/' + lang;
+      var host = window.location.hostname;
+      document.cookie = 'googtrans=' + val + ';path=/';
+      if (host && host.indexOf('.') !== -1) {
+        document.cookie = 'googtrans=' + val + ';path=/;domain=.' + host.replace(/^www\./, '');
+      }
+    }
+
+    function applyFullSiteLang(lang) {
+      localStorage.setItem('lumowl_lang', lang);
+      setActiveBtn(lang);
+      setGoogleCookie(lang);
+
+      var combo = document.querySelector('.goog-te-combo');
+      if (combo) {
+        combo.value = lang === 'en' ? '' : lang;
+        combo.dispatchEvent(new Event('change'));
+        if (lang === 'en') {
+          window.location.reload();
+        }
+      } else {
+        window.location.reload();
+      }
+    }
+
+    document.querySelectorAll('.lumowl-lang-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        applyFullSiteLang(btn.dataset.setLang);
+      });
+    });
+
+    setActiveBtn(localStorage.getItem('lumowl_lang') || 'en');
+  })();
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script>
 </body>
 </html>
