@@ -590,28 +590,40 @@
     flex-shrink: 0;
   }
 
+  /* Van ekrana umesto display:none da Google Translate inicijalizuje kombo */
+  #google_translate_element {
+    position: fixed !important;
+    left: -9999px !important;
+    top: -9999px !important;
+    width: 1px !important;
+    height: 1px !important;
+    overflow: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
   /* Sakriva Google Translate gornju traku i popup */
-  #google_translate_element,
   .goog-te-banner-frame,
   .goog-te-banner-frame.skiptranslate,
   iframe.goog-te-banner-frame,
   iframe.skiptranslate,
+  .VIpgJd-ZVi9od-ORHb-OEVmcd,
+  .VIpgJd-ZVi9od-l4eHX-hSRGPd,
   .goog-te-balloon-frame,
   #goog-gt-tt,
   .goog-tooltip,
   .goog-text-highlight {
     display: none !important;
     visibility: hidden !important;
-    opacity: 0 !important;
     height: 0 !important;
-    max-height: 0 !important;
-    pointer-events: none !important;
   }
+
   html, body {
     top: 0 !important;
     position: static !important;
     margin-top: 0 !important;
   }
+
   body > .skiptranslate {
     display: none !important;
   }
@@ -666,7 +678,7 @@
 
   (function () {
     const CYR_TO_LAT = {
-      'Љ': 'Lj', 'Њ': 'Nj', 'Џ': 'Dž', 'љ': 'lj', 'nj': 'nj', 'њ': 'nj', 'џ': 'dž',
+      'Љ': 'Lj', 'Њ': 'Nj', 'Џ': 'Dž', 'љ': 'lj', 'њ': 'nj', 'џ': 'dž',
       'А': 'A', 'Б': 'B', 'В': 'V', 'Г': 'G', 'Д': 'D', 'Ђ': 'Đ', 'Е': 'E', 'Ж': 'Ž',
       'З': 'Z', 'И': 'I', 'Ј': 'J', 'К': 'K', 'Л': 'L', 'М': 'M', 'Н': 'N', 'О': 'O',
       'П': 'P', 'Р': 'R', 'С': 'S', 'Т': 'T', 'Ћ': 'Ć', 'У': 'U', 'Ф': 'F', 'Х': 'H',
@@ -685,8 +697,7 @@
       const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
         acceptNode(node) {
           const parent = node.parentElement;
-          if (!parent) return NodeFilter.FILTER_REJECT;
-          if (parent.closest('.notranslate, script, style, noscript')) return NodeFilter.FILTER_REJECT;
+          if (!parent || parent.closest('.notranslate, script, style, noscript')) return NodeFilter.FILTER_REJECT;
           return /[А-Яа-яЂђЖжЗзЧчШшЋћЉЊЏљњџ]/.test(node.nodeValue)
             ? NodeFilter.FILTER_ACCEPT
             : NodeFilter.FILTER_REJECT;
@@ -705,12 +716,23 @@
     }
 
     function setGoogleCookie(lang) {
-      const val = lang === 'en' ? '/en/en' : '/en/' + lang;
       const host = window.location.hostname;
-      document.cookie = 'googtrans=' + val + ';path=/';
-      if (host && host.indexOf('.') !== -1) {
-        document.cookie = 'googtrans=' + val + ';path=/;domain=.' + host.replace(/^www\./, '');
+      const rootDomain = host.replace(/^www\./, '');
+      const domains = ['', host, '.' + rootDomain].filter((v, i, a) => v && a.indexOf(v) === i);
+
+      if (lang === 'en') {
+        document.cookie = 'googtrans=;expires=Thu, 01 Jan 1970 00:00:00 UTC;path=/';
+        domains.forEach((d) => {
+          document.cookie = 'googtrans=;expires=Thu, 01 Jan 1970 00:00:00 UTC;path=/;domain=' + d;
+        });
+        return;
       }
+
+      const val = '/en/' + lang;
+      document.cookie = 'googtrans=' + val + ';path=/';
+      domains.forEach((d) => {
+        document.cookie = 'googtrans=' + val + ';path=/;domain=' + d;
+      });
     }
 
     function applyFullSiteLang(lang) {
@@ -719,14 +741,13 @@
       setGoogleCookie(lang);
 
       const combo = document.querySelector('.goog-te-combo');
-      if (combo) {
-        combo.value = lang === 'en' ? '' : lang;
+      if (combo && lang !== 'en') {
+        combo.value = lang;
         combo.dispatchEvent(new Event('change'));
-        if (lang === 'en') {
-          window.location.reload();
-        } else if (lang === 'sr') {
-          setTimeout(transliterateDomToLatin, 600);
-          setTimeout(transliterateDomToLatin, 1800);
+        if (lang === 'sr') {
+          setTimeout(transliterateDomToLatin, 400);
+          setTimeout(transliterateDomToLatin, 1200);
+          setTimeout(transliterateDomToLatin, 2500);
         }
       } else {
         window.location.reload();
@@ -748,12 +769,11 @@
       });
       observer.observe(document.body, { childList: true, subtree: true, characterData: true });
       setTimeout(transliterateDomToLatin, 500);
-      setTimeout(transliterateDomToLatin, 1800);
+      setTimeout(transliterateDomToLatin, 1500);
+      setTimeout(transliterateDomToLatin, 2800);
     }
   })();
 </script>
 <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script>
 </body>
-</html>
- <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script>
 </html>
